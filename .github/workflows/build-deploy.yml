@@ -1,9 +1,9 @@
-#gemini ai alert
-name: Build and Deploy to Pages
+name: Build and Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ master ]
+    branches: [ "master" ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,27 +14,24 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 20
 
-      - name: Install dependencies
+      - name: Install dependencies (pulls latest engine fork)
         run: npm install
 
-      - name: Build project
+      - name: Build game
         run: npm run build
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'docs'
+          path: ./docs
 
       - name: Deploy to GitHub Pages
         id: deployment
