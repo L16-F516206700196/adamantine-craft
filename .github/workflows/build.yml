@@ -14,4 +14,4 @@ jobs:
       - uses: actions/upload-artifact@v4  #"download button" for the file
         with:
           name: built-game
-          path: dist/  #distribution
+          path: docs/  
