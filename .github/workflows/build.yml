@@ -1,0 +1,17 @@
+#newbie here, dk how to code in yaml so i just gemini'd it
+name: Build Game
+
+on: [push]
+
+jobs:
+  build:
+    runs-on:ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4     #download repo files
+      - uses: actions/setup-node@v4   #nodejs + npm
+      - run: npm install
+      - run: npm run build
+      - uses: actions/upload-artifact@v4  #"download button" for the file
+        with:
+          name: built-game
+          path: dist/  #distribution
