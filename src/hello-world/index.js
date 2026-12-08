@@ -79,8 +79,8 @@ var opts = {
     debug: true,
     showFPS: true,
     chunkSize: 16,
-    chunkAddDistance: 6,
-    chunkRemoveDistance: 8,
+    chunkAddDistance: 3,
+    chunkRemoveDistance: 5,
     playerWidth:0.5,
     playerHeight:1.8,
     blockTestDistance:7,
@@ -1158,6 +1158,11 @@ const genOreOverride = (cx,cy,cz) => {
         }
     }
 }
+let test = (x,y,z) => {
+    let now = performance.now();
+    generateTerrain(x??0,y??0,z??0);
+    return performance.now() - now;
+}
 
 const generateTerrain = (x,y,z) => {
     genOreOverride(x,y,z);
@@ -1265,11 +1270,9 @@ noa.world.on('worldDataNeeded', function (id, data, x, y, z) {
         shape:data.shape,
         stride:data.stride,
     });
-    console.log(id,storage[id])
     noa.world.setChunkData(id, data)
 });
 noa.world.on("chunkBeingRemoved",(id,data,u)=>{
-    console.log(data,data.data,)
     storage[id]=data.get();
 })
 /*
@@ -1562,6 +1565,10 @@ noa.inputs.down.on("minus",()=>{
     /*let poh=noa.entities.getPosition(g);
     console.log(poh);
     noa.entities.setPosition(g,poh[0]*2,20,809);*/
+    let random16Coord = 16*Math.floor(Math.random()*1024) 
+    for(let i=0;i<16;i++){
+        console.log(test(i,16,random16Coord))
+    }
 })
 
 noa.inputs.bind("plus","KeyG");
@@ -1619,7 +1626,7 @@ let creative = !0;
         let j=itemI[yy];
         document.getElementById(j[0]).addEventListener("mousedown",i=>selectedHotbarSlotI=yy)
     }
-/*
+
 noa.on('tick', function (dt) {
     audioHistory=0;
     audioRequests=0;
@@ -1821,5 +1828,5 @@ noa.on('tick', function (dt) {
     visualSSlot(selectedHotbarSlotI);
     
 })
-*/
+
 /*!noa.entities.isTerrainBlocked(...pos)*/
