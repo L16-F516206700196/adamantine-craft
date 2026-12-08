@@ -49,10 +49,10 @@ cutsandstone,
 carvedsandstone,
 sandstonebrick
 */
-const worker = new Worker(
+/*const worker = new Worker(
   new URL("./terrain-worker.js", import.meta.url),
   { type: "module" }
-);
+);*/
 /*
 
 */
