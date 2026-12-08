@@ -3258,8 +3258,8 @@ carvedsandstone,
 sandstonebrick
 */
 //left off at line 612, maybe revert scale changes. also line 21 make scale smaller
-import {E as Engine} from "https://l16-f516206700196.github.io/adamantine-craft/assets/index.2b3d1184.js"
-let CreateBox = exportsB.C,
+import {E as Engine} from "noa-engine"
+/*let CreateBox = exportsB.C,
     Texture = exportsB.T,
     ae = exportsB.M,
     Me = exportsB.V,
@@ -3267,7 +3267,8 @@ let CreateBox = exportsB.C,
     H = exportsB.b,
     Ce = exportsB.c,
     ve = exportsB.d,
-    CreateMesh = exportsB.m;
+    CreateMesh = exportsB.m;*/
+import {C as CreateBox, T as Texture, M as ae, V as Me, a as re, b as H, c as Ce, d as ve, m as CreateMesh} from "../minified-babylon.js";
 /*import{
     C as D,
     T as Texture,
