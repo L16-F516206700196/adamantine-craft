@@ -84,7 +84,7 @@ for (let x = 0; x < 128; x++) {
 
 // Do something with this data...
  */
-export class FastNoiseLite {
+export default class FastNoiseLite {
     /**
      * @static
      * @enum {string}
