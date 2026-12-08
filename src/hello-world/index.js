@@ -4777,8 +4777,8 @@ noa.inputs.down.on("shift",()=>{
     console.log("I'm holding shift!");
 })
 
-cmds.addEventListener("keydown",e=>{
-})
+/*cmds.addEventListener("keydown",e=>{
+})*/
 document.addEventListener("keydown",e=>{
     let n=Number(e.key)
     switch(e.key){
