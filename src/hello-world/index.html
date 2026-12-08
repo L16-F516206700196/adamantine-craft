@@ -1,166 +1,84 @@
 <!DOCTYPE HTML>
 <html lang="en">
-
+<!--
++ Line 4181: add more item textures (currently 6). Spread out for readability.
++ Add block-break animations.
++ Add the mesh itself to the block.
++ accurate item drops and a registry for that.
+-->
 <head>
-    <title>noa-examples: hello-world</title>
+  <title>adamantine-craft — forked from noa-examples</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
   <style type="text/css">
     /* cyrillic-ext */
     /* cyrillic-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2) format('woff2');
-      unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-    }
-    /* cyrillic */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2) format('woff2');
-      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-    }
-    /* greek */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2) format('woff2');
-      unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-    }
-    /* vietnamese */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2) format('woff2');
-      unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-    }
-    /* latin-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2) format('woff2');
-      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-    }
-    /* latin */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
-    /* cyrillic-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2) format('woff2');
-      unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-    }
-    /* cyrillic */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2) format('woff2');
-      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-    }
-    /* greek */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2) format('woff2');
-      unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-    }
-    /* vietnamese */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2) format('woff2');
-      unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-    }
-    /* latin-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2) format('woff2');
-      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-    }
-    /* latin */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
-    /* cyrillic-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2) format('woff2');
-      unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-    }
-    /* cyrillic */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2) format('woff2');
-      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-    }
-    /* greek */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2) format('woff2');
-      unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-    }
-    /* vietnamese */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2) format('woff2');
-      unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-    }
-    /* latin-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2) format('woff2');
-      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-    }
-    /* latin */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1iIq129k.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1isq129k.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* symbols2 */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1pUL8lJdhg.woff2) format('woff2');
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1iAq129k.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1iEq129k.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
     body {
       background-color: white;
       margin: 0px;
       overflow: hidden;
       font-variant-ligatures: normal;
-      font-family: 'JetBrains Mono';
-      font-size: 12px;
+      font-family: 'IBM Plex Mono';
+      font-size: 10px;
       font-weight:400;
     }
-
+    #cmd-container{
+        position:fixed;
+        top:10%;
+        left:0%;
+        z-index:99;
+    }
+    #cmd-input {
+        background:#555a;
+        z-index:99;
+    }
 
     #reticle {
       position: fixed;
@@ -177,63 +95,39 @@
     }
 
     .debug-container {
-      padding:0.25vw;
+      padding:5px;
       position: fixed;
       display:flex;
       top: 2vw;
       left: 2vw;
-      width: 46vw;
+      width: 80%;
       height: 1.6vw;
       z-index: 99;
     }
-    #debug-seed{
-      padding:0.25vw;
-      background-color:#6f6a;
-      border: .2vw solid #0f0;
-      border-radius:.5vw;
+    #debug-seed, #debug-coords, #debug-vel{
+      padding:5px;
+      background-color:#d52045aa;
+      border: 1px solid #d52045;
+      color:#223;
+      border-radius:10px;
       backdrop-filter:blur(3px);
       -webkit-backdrop-filter:blur(3px);
       z-index: 99;
-      width: 90px;
+      width: 360px;
       height: 20px;
       overflow:hidden;
     }
     
-    #debug-coords{
-      padding:0.25vw;
-      background-color:#ff0a;
-      border: .2vw solid #fc0;
-      border-radius:.5vw;
+    #debug-speed, #debug-d2, #debug-hillyness, #debug-humidity, #debug-peculiarity, #debug-forest, #debug-continentalness {
+      padding:5px;
+      background-color:#223a;
+      border: 1px solid #223;
+      color:#ccd;
+      border-radius:10px;
       backdrop-filter:blur(3px);
       -webkit-backdrop-filter:blur(3px);
       z-index: 99;
-      width: 320px;
-      height: 20px;
-      overflow:hidden;
-    }
-
-    #debug-vel{
-      padding:0.25vw;
-      background-color:#ff0a;
-      border: .2vw solid #fc0;
-      border-radius:.5vw;
-      backdrop-filter:blur(3px);
-      -webkit-backdrop-filter:blur(3px);
-      z-index: 99;
-      width: 320px;
-      height: 20px;
-      overflow:hidden;
-    }
-    
-    #debug-speed, #debug-temperature, #debug-hillyness, #debug-humidity {
-      padding:0.25vw;
-      background-color:#3fca;
-      border: .2vw solid #0fc;
-      border-radius:.5vw;
-      backdrop-filter:blur(3px);
-      -webkit-backdrop-filter:blur(3px);
-      z-index: 99;
-      width: 150px;
+      width: 300px;
       height: 20px;
       overflow:hidden;
     }
@@ -241,17 +135,17 @@
     .hotbar-container {
       padding:5px;
       position: fixed;
-      grid-template-colums:repeat(10,1fr);
+      grid-template-columns:repeat(180,1fr);
       display:flex;
       top: calc(97.5% - 60px);
       left: calc(50% - 455px);
-      width: 900px;
+      width: 1800px;
       height: 80px;
       z-index: 99;
       align-items:center;
     }
     .item-container{
-   	  width:48px;
+      width:48px;
       height:48px;
     }
     .item-container img{
@@ -263,402 +157,116 @@
       object-fit:cover;
       image-rendering:pixelated;
     }
-	
+    
     .hotbar-container > div{
       position:relative;
       width:60px;
       height:60px;
       padding:5px;
       margin:5px;
-      background-color:/*#f25058aa*/#555a;
+      background-color:/*#aa*/#555a;
       color:#eeeeee;
-      border:5px solid /*#ee2f45*/#222;
+      border:2px solid /*#ee2f45*/#555;
       backdrop-filter:blur(3px);
       text-align:right;
-      border-radius:.5vw;
+      border-radius:10px;
       transition:transform 0.35s;
       align-items:center;
     }
     .hotbar-container > div:hover{
-    	transform:scale(1.05);
+        transform:scale(1.05);
     }
     .b-r{
-	  fontSize:30px;
       color:#eeeeee;
       position:absolute;
       bottom:-10px;
       right:0;
     }
   </style>
-</head>
-
-<body>
-  <!DOCTYPE HTML>
-<html lang="en">
-<!--left off on line 280ish, make numbers larger. -->
-<head>
-  <title>noa-examples: hello-world</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <style type="text/css">
-    /* cyrillic-ext */
-    /* cyrillic-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2) format('woff2');
-      unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-    }
-    /* cyrillic */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2) format('woff2');
-      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-    }
-    /* greek */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2) format('woff2');
-      unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-    }
-    /* vietnamese */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2) format('woff2');
-      unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-    }
-    /* latin-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2) format('woff2');
-      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-    }
-    /* latin */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
-    /* cyrillic-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2) format('woff2');
-      unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-    }
-    /* cyrillic */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2) format('woff2');
-      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-    }
-    /* greek */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2) format('woff2');
-      unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-    }
-    /* vietnamese */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2) format('woff2');
-      unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-    }
-    /* latin-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2) format('woff2');
-      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-    }
-    /* latin */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 600;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
-    /* cyrillic-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2) format('woff2');
-      unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-    }
-    /* cyrillic */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2) format('woff2');
-      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-    }
-    /* greek */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2) format('woff2');
-      unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-    }
-    /* vietnamese */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2) format('woff2');
-      unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-    }
-    /* latin-ext */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2) format('woff2');
-      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-    }
-    /* latin */
-    @font-face {
-      font-family: 'JetBrains Mono';
-      font-style: normal;
-      font-weight: 700;
-      src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
-    body {
-      background-color: white;
-      margin: 0px;
-      overflow: hidden;
-      font-variant-ligatures: normal;
-      font-family: 'JetBrains Mono';
-      font-size: 12px;
-      font-weight:400;
-    }
-
-
-    #reticle {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 20px;
-      height: 20px;
-      line-height: 20px;
-      margin: -10px 0 0 -10px;
-      z-index: 99;
-      color: white;
-      text-shadow: 1px 1px 0px black;
-      text-align: center;
-    }
-
-    .debug-container {
-      padding:0.25vw;
-      position: fixed;
-      display:flex;
-      top: 2vw;
-      left: 2vw;
-      width: 46vw;
-      height: 1.6vw;
-      z-index: 99;
-    }
-    #debug-seed{
-      padding:0.25vw;
-      background-color:#6f6a;
-      border: .2vw solid #0f0;
-      border-radius:.5vw;
-      backdrop-filter:blur(3px);
-      -webkit-backdrop-filter:blur(3px);
-      z-index: 99;
-      width: 90px;
-      height: 20px;
-      overflow:hidden;
-    }
-    
-    #debug-coords{
-      padding:0.25vw;
-      background-color:#ff0a;
-      border: .2vw solid #fc0;
-      border-radius:.5vw;
-      backdrop-filter:blur(3px);
-      -webkit-backdrop-filter:blur(3px);
-      z-index: 99;
-      width: 320px;
-      height: 20px;
-      overflow:hidden;
-    }
-
-    #debug-vel{
-      padding:0.25vw;
-      background-color:#ff0a;
-      border: .2vw solid #fc0;
-      border-radius:.5vw;
-      backdrop-filter:blur(3px);
-      -webkit-backdrop-filter:blur(3px);
-      z-index: 99;
-      width: 320px;
-      height: 20px;
-      overflow:hidden;
-    }
-    
-    #debug-speed, #debug-temperature, #debug-hillyness, #debug-humidity {
-      padding:0.25vw;
-      background-color:#3fca;
-      border: .2vw solid #0fc;
-      border-radius:.5vw;
-      backdrop-filter:blur(3px);
-      -webkit-backdrop-filter:blur(3px);
-      z-index: 99;
-      width: 150px;
-      height: 20px;
-      overflow:hidden;
-    }
-
-    .hotbar-container {
-      padding:5px;
-      position: fixed;
-      grid-template-colums:repeat(10,1fr);
-      display:flex;
-      top: calc(97.5% - 60px);
-      left: calc(50% - 455px);
-      width: 900px;
-      height: 80px;
-      z-index: 99;
-      align-items:center;
-    }
-    .item-container{
-   	  width:48px;
-      height:48px;
-    }
-    .item-container img{
-      width:48px;
-      height:48px;
-      position:relative;
-      left:6px;
-      top:6px;
-      object-fit:cover;
-      image-rendering:pixelated;
-    }
-	
-    .hotbar-container > div{
-      position:relative;
-      width:60px;
-      height:60px;
-      padding:5px;
-      margin:5px;
-      background-color:/*#f25058aa*/#555a;
-      color:#eeeeee;
-      border:5px solid /*#ee2f45*/#222;
-      backdrop-filter:blur(3px);
-      text-align:right;
-      border-radius:.5vw;
-      transition:transform 0.35s;
-      align-items:center;
-    }
-    .hotbar-container > div:hover{
-    	transform:scale(1.05);
-    }
-    .b-r{
-	  fontSize:30px;
-      color:#eeeeee;
-      position:absolute;
-      bottom:-10px;
-      right:0;
-    }
-  </style>
+  <link rel="modulepreload" crossorigin href="https://l16-f516206700196.github.io/adamantine-craft/assets/babylon.39bd9ef3.js">
+  <link rel="modulepreload" crossorigin href="https://l16-f516206700196.github.io/adamantine-craft/assets/index.2b3d1184.js">
 </head>
 
 <body>
   <div id="reticle">+</div>
 
   <div class="debug-container">
+    <input type="text" size="8" id="cmd-input">
     <div id="debug-seed">Seed: Loading...</div>
     <div id="debug-coords">Coords (x/y/z): Loading...</div>
     <div id="debug-vel">Velocity (x/y/z): Loading...</div>
     <div id="debug-speed">Speed: Loading...</div>
-  	<div id="debug-temperature">TMP: Loading...</div>
-  	<div id="debug-hillyness">HIL: Loading...</div>
-  	<div id="debug-humidity">HMD: Loading...</div>
+    <div id="debug-d2">TMP: Loading...</div>
+    <div id="debug-hillyness">HIL: Loading...</div>
+    <div id="debug-humidity">HMD: Loading...</div>
+    <div id="debug-peculiarity">PEC: Loading...</div>
+    <div id="debug-continentalness">FOR: Loading...</div>
+    <div id="debug-forest">FOR: Loading...</div>
+  </div>
+  <div class="cmd-container">
+    
   </div>
   <div class="hotbar-container">
+    
     <div id="item0">
       <div class="item-container" id="item-c0">
         <img src="../hello-world/textures/air.png" class="imgitem" id="imgitem0"/>
       </div>
-      <p class="b-r">1</p>
+      <p class="b-r" id="item-c0-i">1</p>
     </div>
     <div id="item1">
       <div class="item-container" id="item-c1">
         <img src="../hello-world/textures/air.png" class="imgitem" id="imgitem1"/>
       </div>
-      <p class="b-r">2</p>
+      <p class="b-r" id="item-c1-i">2</p>
     </div>
     <div id="item2">
       <div class="item-container" id="item-c2">
         <img src="../hello-world/textures/air.png" class="imgitem" id="imgitem2"/>
       </div>
-      <p class="b-r">3</p>
+      <p class="b-r" id="item-c2-i">3</p>
     </div>
     <div id="item3">
       <div class="item-container" id="item-c3">
         <img src="../hello-world/textures/air.png" class="imgitem" id="imgitem3"/>
       </div>
-      <p class="b-r">4</p>
+      <p class="b-r" id="item-c3-i">4</p>
     </div>
     <div id="item4">
       <div class="item-container" id="item-c4">
         <img src="../hello-world/textures/air.png" class="imgitem" id="imgitem4"/>
       </div>
-      <p class="b-r">5</p>
+      <p class="b-r" id="item-c4-i">5</p>
     </div>
     <div id="item5">
       <div class="item-container" id="item-c5">
         <img src="../hello-world/textures/air.png" class="imgitem" id="imgitem5"/>
       </div>
-      <p class="b-r">6</p>
+      <p class="b-r" id="item-c5-i">6</p>
     </div>
     <div id="item6">
       <div class="item-container" id="item-c6">
         <img src="../hello-world/textures/air.png" class="imgitem" id="imgitem6"/>
       </div>
-      <p class="b-r">7</p>
+      <p class="b-r" id="item-c6-i">7</p>
     </div>
     <div id="item7">
       <div class="item-container" id="item-c7">
         <img src="../hello-world/textures/air.png" class="imgitem" id="imgitem7"/>
       </div>
-      <p class="b-r">8</p>
+      <p class="b-r" id="item-c7-i">8</p>
     </div>
     <div id="item8">
       <div class="item-container" id="item-c8">
         <img src="../hello-world/textures/air.png" class="imgitem" id="imgitem8"/>
       </div>
-      <p class="b-r">9</p>
+      <p class="b-r" id="item-c8-i">9</p>
     </div>
     <div id="item9">
       <div class="item-container" id="item-c9">
         <img src="../hello-world/textures/air.png" class="imgitem" id="imgitem9"/>
       </div>
-      <p class="b-r">0</p>
+      <p class="b-r" id="item-c9-i">0</p>
     </div>
   </div>
   <script type="module" src="./index.js"></script>
