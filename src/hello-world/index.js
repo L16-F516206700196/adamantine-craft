@@ -49,6 +49,13 @@ cutsandstone,
 carvedsandstone,
 sandstonebrick
 */
+const worker = new Worker(
+  new URL("./terrain-worker.js", import.meta.url),
+  { type: "module" }
+);
+/*
+
+*/
 //left off at line 612, maybe revert scale changes. also line 21 make scale smaller
 import {Engine} from "noa-engine"
 import FastNoiseLite from "../fastnoise-lite.js"
