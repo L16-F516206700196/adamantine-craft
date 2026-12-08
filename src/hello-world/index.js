@@ -4270,14 +4270,23 @@ const calcOffsetV = (x,y,z) => {
     }
     return offsetValue;
 }
+let CDcache = new Map()
+    , GNcache = new Map();
 const calcDensity = (x,y,z) => {
+    const str = `${x},${y},${z}`;
+    if(CDcache.has(str))return CDcache.get(str);
     let DN = getPoint(densityModifier.GetNoise(x,y,z),DNScales); // [-1,1]
-    return -((0.75+(12*((0.5*(1+densityM2.GetNoise(x,y,z)))**2)))*DN);
+    const RV = -((0.75+(12*((0.5*(1+densityM2.GetNoise(x,y,z)))**2)))*DN);
+    CDcache.set(str,RV);
+    return RV
 }
 const getNoise = (x,y,z) => {
+    const str = `${x},${y},${z}`;
+    if(GNcache.has(str))return GNcache.get(str);
     let EN = ((erosion.GetNoise(x,z)+1)/2);
     let offsetValue = calcOffsetV(x,y,z);
     let noise = simplexD.GetNoise(x,y,z) - ((y-offsetValue) / Math.max(0.5,12*EN));
+    GNcache.set(str,noise);
     return noise;
 }
 const shouldBeBlock = (n,x,y,z) => n>0 && !shouldBeCaveAir(x,y,z);
@@ -4388,7 +4397,9 @@ const generateTerrain = (x,y,z) => {
                     if(getNoise(rx,ry+208,rz)<=calcDensity(rx,ry+208,rz))blockPlaced = f[3];
                     if(getNoise(rx,ry+21,rz)<=calcDensity(rx,ry+21,rz))blockPlaced = f[2];
                     for(let m=1;m<=8;m++){
-                        if(getNoise(rx,ry+m,rz)<calcDensity(rx,ry+m,rz)){
+                        const n = getNoise(rx,ry+m,rz)
+                            , d = calcDensity(rx,ry+m,rz)
+                        if(n<d){
                             blockPlaced = m===1 ? f[0] : m===8? f[2] : f[1];
                             break;
                         }
@@ -4450,10 +4461,12 @@ noa.world.on('worldDataNeeded', function (id, data, x, y, z) {
                     //genFunc(x+i,y+j,z+k,checkStoneT(x+i,y+j,z+k,...gei[voxelName]),voxelName);
                 }*/
                 data.set(i, j, k, VI);
+                
             }
         }
     }
-    
+    //CDcache.clear();
+    //GNcache.clear();
     // tell noa the chunk's terrain data is now set
     storage[id]=new Storage(data.data,{},{
         shape:data.shape,
