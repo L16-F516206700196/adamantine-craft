@@ -265,7 +265,7 @@ const playAudio = src => {
     audioRequests+=1;
     if(audioHistory>=audioLimit)return console.warn(`Too many sounds played in one tick — ${audioRequests} > ${audioHistory}`)
     var audio = new Audio(src);
-    audio.play();
+    try{audio.play()}catch(e){console.warn(e, e.stack);};
     audioHistory+=1;
 }
 let audios = {
@@ -971,15 +971,15 @@ const DNScales=[
     [ 0, -0.4 ],
     [ 0.07, -0.324 ],
     [ 0.2, -0.216 ],
-    [ 0.27, 0.192 ],
+    [ 0.24, 0.192 ],
     [ 0.3, 0.35 ],
-    [ 0.34, 0.192 ],
-    [ 0.4, 0 ],
-    [ 0.6, -0.096 ],
-    [ 0.8, 0.096 ],
+    [ 0.36, 0.29 ],
+    [ 0.4, 0.21 ],
+    [ 0.6, 0.192 ],
+    [ 0.8, 0.6 ],
     [ 0.92, 1 ],
-    [ 0.98, 0.504 ],
-    [ 1, 0.4 ]
+    [ 0.98, 0.96 ],
+    [ 1, 0.92 ]
 ];
 const mshape = x => 1 - Math.abs(3*Math.abs(x)-2)
 
