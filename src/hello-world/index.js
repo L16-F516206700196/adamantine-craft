@@ -4826,9 +4826,6 @@ noa.on('tick', function (dt) {
     fm.velocity.forEach(i => displayVel+=`/ ${Math.round(i*1e4)/1e4} `);
     
     displayVel=displayVel.slice(1);
-    /*Coordinates: X/Y/Z ${displayCoords}
-    <br>Vel: X/Y/Z ${displayVel}<br>Speed: ${speed} b/s
-    */
     document.getElementById("debug-seed").innerHTML=`Seed ${seedNum}`;
     document.getElementById("debug-coords").innerHTML=`${displayCoords}`;
     document.getElementById("debug-vel").innerHTML=`${displayVel}`;
@@ -4839,7 +4836,6 @@ noa.on('tick', function (dt) {
     var scroll = noa.inputs.pointerState.scrolly
     if (scroll !== 0) {
         selectedHotbarSlotI=(selectedHotbarSlotI+((scroll > 0) ? 1 : -1))%10;
-        /*accScroll+=scroll;*/
         if(selectedHotbarSlotI<0)selectedHotbarSlotI=9;
         if(altKey){
             noa.camera.zoomDistance += (scroll > 0) ? 1 : -1
@@ -4847,13 +4843,6 @@ noa.on('tick', function (dt) {
             if (noa.camera.zoomDistance > 10) noa.camera.zoomDistance = 10
         }
     }
-    /*
-    while(accScroll>200){
-        accScroll-=200;
-        selectedHotbarSlotI++;
-        selectedHotbarSlotI=selectedHotbarSlotI%10;
-        if(selectedHotbarSlotI<0)selectedHotbarSlotI=9;
-    }*/
     
     for(let i in itemI){
         let j=itemI[i];
@@ -4933,11 +4922,7 @@ noa.on('tick', function (dt) {
                     fe.gravityMultiplier = 5;
                     fe.applyImpulse([2*(-1+(2*nHFXYZ(pos[0]*505129,pos[1],pos[2]))),6,2*(-1+(2*nHFXYZ(pos[0],pos[1],pos[2]*295439)))]);
                 }
-            }/*else{
-                miningData.progress = 0;
-                miningData.mining = null;
-                miningData.block = null;
-            }*/
+            }
            miningData.lastUpdate = Date.now();
         }
         if(creative&&Date.now()-lastSFire>fireCooldown){
@@ -5014,7 +4999,7 @@ noa.on('tick', function (dt) {
                 }else{
                     playBlockSound(pickedID);
                 }
-                if(!/*noa.entities.isTerrainBlocked(...pos)*/!1){
+                if(!1){
                     noa.setBlock(pickedID, pos[0], pos[1], pos[2]);
                     if(`amount` in playerInventory[selectedHotbarSlotI])playerInventory[selectedHotbarSlotI].amount-=1;
                     invenCheck();
@@ -5031,3 +5016,4 @@ noa.on('tick', function (dt) {
     
 })
 */
+/*!noa.entities.isTerrainBlocked(...pos)*/
