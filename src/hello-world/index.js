@@ -349,8 +349,8 @@ var h = dat.height
 var move = noa.entities.getMovement(player)
 
 move.maxSpeed = 7.2;move.running=!0;move.jumpImpulse=(84/11);move.moveForce = 60;move.jumpTime=0;move.airJumps=0;
-noa.entities.getPhysicsBody(g).airDrag=0.1;
-noa.entities.getPhysicsBody(g).friction=60;
+noa.entities.getPhysicsBody(player).airDrag=0.1;
+noa.entities.getPhysicsBody(player).friction=60;
 // add a mesh to represent the player, and scale it, etc.
 import { Mesh } from '@babylonjs/core/Meshes/mesh'
 import '@babylonjs/core/Meshes/Builders/boxBuilder'
