@@ -4813,6 +4813,7 @@ let creative = !0;
         let j=itemI[yy];
         document.getElementById(j[0]).addEventListener("mousedown",i=>selectedHotbarSlotI=yy)
     }
+/*
 noa.on('tick', function (dt) {
     audioHistory=0;
     audioRequests=0;
@@ -5029,3 +5030,4 @@ noa.on('tick', function (dt) {
     visualSSlot(selectedHotbarSlotI);
     
 })
+*/
