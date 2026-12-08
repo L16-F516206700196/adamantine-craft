@@ -3258,7 +3258,7 @@ carvedsandstone,
 sandstonebrick
 */
 //left off at line 612, maybe revert scale changes. also line 21 make scale smaller
-import {E as Engine} from "noa-engine"
+import {Engine} from "noa-engine"
 /*let CreateBox = exportsB.C,
     Texture = exportsB.T,
     ae = exportsB.M,
