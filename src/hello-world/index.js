@@ -1385,7 +1385,7 @@ const commands = {
     }
 }
 const enable = $ => {
-    move.maxSpeed = 7.2/(6.8151/7.24824);move.running=!0;move.jumpImpulse=16;move.jumpTime=500;move.airJumps=0;
+    move.maxSpeed = 7.2/(6.8151/7.24824);move.running=!0;move.jumpImpulse=16;move.jumpTime=125;move.airJumps=0;
     noa.inputs.disabled = !1;
 }, disableI = $ => {
     noa.inputs.disabled = !0;
