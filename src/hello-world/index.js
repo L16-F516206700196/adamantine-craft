@@ -1385,7 +1385,7 @@ const commands = {
     }
 }
 const enable = $ => {
-    move.maxSpeed = 7.2/(6.8151/7.24824);move.running=!0;move.jumpImpulse=16;move.jumpTime=375;move.airJumps=0;
+    move.maxSpeed = 7.2/(6.8151/7.24824);move.running=!0;move.jumpImpulse=17.6;move.jumpTime=500;move.airJumps=0;
     noa.inputs.disabled = !1;
 }, disableI = $ => {
     noa.inputs.disabled = !0;
@@ -1397,7 +1397,7 @@ noa.entities.createComponent({name:"entityType",state:{type:"mesh"}})
 noa.entities.createComponent({name:"itemData",state:{}})
 var g=e.playerEntity,m=e.entities.getPositionData(g),fm=noa.entities.getPhysicsBody(g),d=m.width,f=m.height,z=e.rendering.getScene(),a=CreateBox("player-mesh",{},z);var move = e.entities.getMovement(g);
 noa.entities.addComponent(g,"entityType",{type:"player"})
-move.maxSpeed = 7.2/(6.8151/7.24824);move.running=!0;move.jumpImpulse=16;move.jumpTime=375;move.airJumps=0;
+move.maxSpeed = 7.2/(6.8151/7.24824);move.running=!0;move.jumpImpulse=17.6;move.jumpTime=500;move.airJumps=0;
 fm.friction=0.5;
 move.standingFriction=0.96;
 //move.runningFriction=0.99;
