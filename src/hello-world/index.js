@@ -1209,13 +1209,17 @@ const generateTerrain = (x,y,z) => {
                         }
                     }
                     //if(WN>0.38)blockPlaced = 87;
+                }else{
+                    if(ry<16){
+                        blockPlaced = BLOCK_TO_ID.water;
+                    }
                 }
                 if(oreOverrides.has(str) && oreBlockOverrides.includes(blockPlaced)){
                     blockPlaced = Number(oreOverrides.get(str))+((blockPlaced-6)*15);
                     //console.log(blockPlaced,ID_TO_BLOCK[blockPlaced],ry)
                     oreOverrides.delete(str);
                 }
-                let output = ry<-865?0:shouldBeCaveAir(rx,ry,rz)&&blockPlaced!==11?0:blockPlaced;
+                let output = ry<-865?0:ry<=-864?11:shouldBeCaveAir(rx,ry,rz)&&blockPlaced!==11?0:blockPlaced;
                 //blockPlaced===86&&console.log(output,rx,ry,rz)
                 fih.push(output)
             }
