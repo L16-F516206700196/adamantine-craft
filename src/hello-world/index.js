@@ -989,12 +989,6 @@ simplexD.SetFrequency(3/64)
 simplexD.SetFractalOctaves(6);
 simplexD.SetFractalLacunarity(2);
 simplexD.SetFractalType(FastNoiseLite.FractalType.DomainWarpProgressive);
-let densityM2 = new FastNoiseLite(seed + 576967)
-densityM2.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-densityM2.SetFrequency(0.002)
-densityM2.SetFractalOctaves(3);
-densityM2.SetFractalLacunarity(2);
-densityM2.SetFractalType(FastNoiseLite.FractalType.Ridged);
 let densityModifier = new FastNoiseLite(seed + 663209)
 densityModifier.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
 densityModifier.SetFrequency(0.002)
@@ -1012,18 +1006,6 @@ caveBlob.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
 caveBlob.SetFrequency(0.01)
 caveBlob.SetFractalOctaves(7);
 caveBlob.SetFractalLacunarity(2);
-let weirdMountThing = new FastNoiseLite(seed + 159869);
-weirdMountThing.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-weirdMountThing.SetFrequency(0.0075)
-weirdMountThing.SetFractalOctaves(2);
-weirdMountThing.SetFractalLacunarity(2);
-weirdMountThing.SetFractalType(FastNoiseLite.FractalType.FBm);
-let heightWMT = new FastNoiseLite(seed + 991909);
-heightWMT.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-heightWMT.SetFrequency(0.0075)
-heightWMT.SetFractalOctaves(2);
-heightWMT.SetFractalLacunarity(2);
-heightWMT.SetFractalType(FastNoiseLite.FractalType.FBm);
 let erosion = new FastNoiseLite(seed + 134123) //D => default
 erosion.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
 erosion.SetFrequency(0.01)
@@ -1041,12 +1023,6 @@ oreCD.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
 oreCD.SetFrequency(0.01)
 oreCD.SetFractalOctaves(2);
 oreCD.SetFractalLacunarity(2);
-let worleyD = new FastNoiseLite(seed) //D => default
-worleyD.SetNoiseType(FastNoiseLite.NoiseType.Cellular)
-worleyD.SetFrequency(0.02)
-worleyD.SetFractalOctaves(2);
-worleyD.SetFractalLacunarity(2);
-worleyD.SetFractalType(FastNoiseLite.FractalType.FBm);
 
 const getOreCD = (x,y,z) => oreCD.GetNoise(x,y,z)**2;
 const shouldBeCaveAir = (x,y,z) => {
@@ -1075,7 +1051,7 @@ const calcDensity = (x,y,z) => {
     const str = `${x},${y},${z}`;
     if(CDcache.has(str))return CDcache.get(str);
     let DN = getPoint(densityModifier.GetNoise(x,y,z),DNScales); // [-1,1]
-    const RV = -((0.75+(12*((0.5*(1+densityM2.GetNoise(x,y,z)))**2)))*DN);
+    const RV = -DN;
     CDcache.set(str,RV);
     return RV
 }
@@ -1177,17 +1153,11 @@ const generateTerrain = (x,y,z) => {
         let rx = x+i;
         for(let k=0;k<16;k++){
             let rz = z+k;
-            let EN = ((erosion.GetNoise(rx,rz)+1)/2),
-                WMT = weirdMountThing.GetNoise(rx,rz),
-                hWMT = 7*((heightWMT.GetNoise(rx,rz)+1)/2);
+            let EN = ((erosion.GetNoise(rx,rz)+1)/2);
             for(let j=0;j<16;j++){
                 let offsetValue = 16;
-                if(WMT>0.72){
-                    offsetValue += hWMT*Math.min(1, s((100/hWMT) * (WMT + -0.72)))
-                }
                 let ry=y+j;
                 let noise = simplexD.GetNoise(rx,ry,rz) - ((ry-offsetValue) / Math.max(0.5,12*EN));
-                let WN = worleyD.GetNoise(rx,rz)+1 + ((ry-offsetValue) / Math.max(0.5,12*EN));
                 let blockPlaced = 0;
                 let uP = "default"; // default for now, used palette
                 let f = blockPalette[uP];
