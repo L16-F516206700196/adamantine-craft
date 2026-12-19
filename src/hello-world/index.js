@@ -129,31 +129,6 @@ const featureAdd={
     erosion:229693,
     /**/
 }
-//continentalness, erosion, and pv based on mc https://www.youtube.com/watch?v=ob3VwY4JyzE
-const contScales=[
-    [-1,36],
-    [-0.65,40],
-    [-0.635,64],
-    [-0.625,56],
-    [-0.4375,60],
-    [-0.3125,46],
-    [-0.1875,64],
-    [-0.135,72],
-    [-0.0625,76],
-    [0,72],
-    [0.015,80],
-    [0.025,80],
-    [0.04,92],
-    [0.15,104],
-    [0.3,88],
-    [0.35,124],
-    [0.6,120],
-    [0.62,152],
-    [0.67,116],
-    [0.9,112],
-    [0.92,232],
-    [1,216],
-];
 
 
 
@@ -980,12 +955,14 @@ const DNScales=[
     [ 0.98, 0.96 ],
     [ 1, 0.92 ]
 ];
-const mshape = x => 1 - Math.abs(3*Math.abs(x)-2)
+
+
+const mshape = x => 1 - Math.abs(Math.abs(3*x)-2)
 
 
 let simplexD = new FastNoiseLite(seed) //D => default
 simplexD.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-simplexD.SetFrequency(3/64)
+simplexD.SetFrequency(1/64)
 simplexD.SetFractalOctaves(6);
 simplexD.SetFractalLacunarity(2);
 simplexD.SetFractalType(FastNoiseLite.FractalType.DomainWarpProgressive);
@@ -995,35 +972,70 @@ densityModifier.SetFrequency(0.002)
 densityModifier.SetFractalOctaves(3);
 densityModifier.SetFractalLacunarity(2);
 densityModifier.SetFractalType(FastNoiseLite.FractalType.Ridged);
+let continents = new FastNoiseLite(seed + 210011);
+continents.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S);
+continents.SetFrequency(0.002);
+continents.SetFractalOctaves(2);
 let caves = new FastNoiseLite(seed + 991867) //D => default
 caves.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-caves.SetFrequency(0.01)
+caves.SetFrequency(0.005)
 caves.SetFractalOctaves(5);
 caves.SetFractalLacunarity(2)
 caves.SetFractalType(FastNoiseLite.FractalType.DomainWarpProgressive);
 let caveBlob = new FastNoiseLite(seed + 671537) //D => default
 caveBlob.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-caveBlob.SetFrequency(0.01)
+caveBlob.SetFrequency(0.007)
 caveBlob.SetFractalOctaves(7);
 caveBlob.SetFractalLacunarity(2);
 let erosion = new FastNoiseLite(seed + 134123) //D => default
 erosion.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-erosion.SetFrequency(0.01)
+erosion.SetFrequency(0.003)
 erosion.SetFractalOctaves(2);
 erosion.SetFractalLacunarity(2);
 erosion.SetFractalType(FastNoiseLite.FractalType.Ridged);
 let oreDensity = new FastNoiseLite(seed + 477017)
 oreDensity.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-oreDensity.SetFrequency(0.01)
+oreDensity.SetFrequency(0.001)
 oreDensity.SetFractalOctaves(2);
 oreDensity.SetFractalLacunarity(2);
 const getOreDensity = (x,y,z) => oreDensity.GetNoise(x,y,z)**2;
 let oreCD = new FastNoiseLite(seed + 577513)
 oreCD.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-oreCD.SetFrequency(0.01)
+oreCD.SetFrequency(0.003)
 oreCD.SetFractalOctaves(2);
 oreCD.SetFractalLacunarity(2);
-
+let We = new FastNoiseLite(seed + 301669);
+We.SetNoiseType(FastNoiseLite.NoiseType.Ridged);
+We.SetFrequency(0.0067);
+We.SetFractalOctaves(2);
+//continentalness, erosion, and pv based on mc https://www.youtube.com/watch?v=ob3VwY4JyzE
+const contScales=[
+    [-1,-64],
+    [-0.9,-32],
+    [-0.5,-24],
+    [-0.15,-6],
+    [-0.06,0],
+    [0,12],
+    [0.06,24],
+    [0.15,28],
+    [0.4,48],
+    [0.67,88],
+    [0.8,72],
+    [0.9,96],
+    [1,128],
+];
+const pvScales = [
+    [-1,-32],
+    [-0.5,16],
+    [-0.1,0],
+    [0,16],
+    [0.3,48],
+    [0.5,80],
+    [0.6,112],
+    [0.7,128],
+    [0.93,96]
+    [1,112],
+]
 const getOreCD = (x,y,z) => oreCD.GetNoise(x,y,z)**2;
 const shouldBeCaveAir = (x,y,z) => {
     let cN = caves.GetNoise(x,y,z), CN = caveBlob.GetNoise(x,y,z);
@@ -1038,7 +1050,9 @@ const ss = n => n * n * n * (n * (n * 6 + -15) + 10);
 const s = m => {let n = m**0.75; return n * n * (3 - n * 2)}
 const calcOffsetV = (x,y,z) => {
     let offsetValue = 16;
-    return offsetValue;
+    let PV = calcPV(x,z)
+        , CV = calcCN(x,z);
+    return offsetValue+PV+CV;
 }
 let CDcache = new Map()
     , GNcache = new Map();
@@ -1050,10 +1064,15 @@ const calcDensity = (x,y,z) => {
     CDcache.set(str,RV);
     return RV
 }
+let CNcache = new Map();
+
+const calcCN = (x,z) => getPoint(continents.GetNoise(x,z),contScales)
+, calcPV = (x,z) => getPoint(mshape(We.GetNoise(x,z)),pvScales);
 const getNoise = (x,y,z) => {
     const str = `${x},${y},${z}`;
     if(GNcache.has(str))return GNcache.get(str);
     let EN = ((erosion.GetNoise(x,z)+1)/2);
+    
     let offsetValue = calcOffsetV(x,y,z);
     let noise = simplexD.GetNoise(x,y,z) - ((y-offsetValue) / Math.max(0.5,12*EN));
     GNcache.set(str,noise);
@@ -1149,8 +1168,10 @@ const generateTerrain = (x,y,z) => {
         for(let k=0;k<16;k++){
             let rz = z+k;
             let EN = ((erosion.GetNoise(rx,rz)+1)/2);
+            let PV = calcPV(rx,rz)
+                , CV = calcCN(rx,rz);
             for(let j=0;j<16;j++){
-                let offsetValue = 16;
+                let offsetValue = 16 + PV + CV;
                 let ry=y+j;
                 let noise = simplexD.GetNoise(rx,ry,rz) - ((ry-offsetValue) / Math.max(0.5,12*EN));
                 let blockPlaced = 0;
