@@ -57,7 +57,7 @@ sandstonebrick
 */
 //left off at line 612, maybe revert scale changes. also line 21 make scale smaller
 import {Engine} from "noa-engine"
-import FastNoiseLite from "../fastnoise-lite.js"
+import FastNoiseLite from "./fastnoise-lite.js"
 /*let CreateBox = exportsB.C,
     Texture = exportsB.T,
     ae = exportsB.M,
@@ -67,7 +67,7 @@ import FastNoiseLite from "../fastnoise-lite.js"
     Ce = exportsB.c,
     ve = exportsB.d,
     CreateMesh = exportsB.m;*/
-import {C as CreateBox, T as Texture, M as ae, V as Me, a as re, b as H, c as Ce, d as ve, m as CreateMesh} from "../minified-babylon.js";
+import {C as CreateBox, T as Texture, M as ae, V as Me, a as re, b as H, c as Ce, d as ve, m as CreateMesh} from "./minified-babylon.js";
 /*import{
     C as D,
     T as Texture,
