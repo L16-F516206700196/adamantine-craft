@@ -1037,12 +1037,7 @@ const blockPalette = {
 const ss = n => n * n * n * (n * (n * 6 + -15) + 10);
 const s = m => {let n = m**0.75; return n * n * (3 - n * 2)}
 const calcOffsetV = (x,y,z) => {
-    let WMT = weirdMountThing.GetNoise(x,z);
-    let hWMT = 7*((heightWMT.GetNoise(x,z)+1)/2);
     let offsetValue = 16;
-    if(WMT>0.72){
-        offsetValue += hWMT*Math.min(1, s((100/hWMT) * (WMT - 0.72)))
-    }
     return offsetValue;
 }
 let CDcache = new Map()
