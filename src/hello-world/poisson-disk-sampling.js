@@ -1,0 +1,25 @@
+/*
+The MIT License (MIT)
+
+Copyright (c) 2015 Kevin Chapelier
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+"use strict";var tinyNDArray=require("./tiny-ndarray"),piDiv3=Math.PI/3,neighbourhood=[[0,0],[0,-1],[-1,0],[1,0],[0,1],[-1,-1],[1,-1],[-1,1],[1,1],[0,-2],[-2,0],[2,0],[0,2],[-1,-2],[1,-2],[-2,-1],[2,-1],[-2,1],[2,1],[-1,2],[1,2]],neighbourhoodLength=neighbourhood.length;function FastPoissonDiskSampling(s,i){this.width=s.shape[0],this.height=s.shape[1],this.radius=s.radius||s.minDistance,this.maxTries=Math.max(3,Math.ceil(s.tries||30)),this.rng=i||Math.random;const t=1e-14*Math.max(1,Math.max(this.width,this.height)/64|0);this.squaredRadius=this.radius*this.radius,this.radiusPlusEpsilon=this.radius+t,this.cellSize=this.radius*Math.SQRT1_2,this.angleIncrement=2*Math.PI/this.maxTries,this.angleIncrementOnSuccess=piDiv3+2e-14,this.triesIncrementOnSuccess=Math.ceil(this.angleIncrementOnSuccess/this.angleIncrement),this.processList=[],this.samplePoints=[],this.gridShape=[Math.ceil(this.width/this.cellSize),Math.ceil(this.height/this.cellSize)],this.grid=tinyNDArray(this.gridShape)}FastPoissonDiskSampling.prototype.width=null,FastPoissonDiskSampling.prototype.height=null,FastPoissonDiskSampling.prototype.radius=null,FastPoissonDiskSampling.prototype.radiusPlusEpsilon=null,FastPoissonDiskSampling.prototype.squaredRadius=null,FastPoissonDiskSampling.prototype.cellSize=null,FastPoissonDiskSampling.prototype.angleIncrement=null,FastPoissonDiskSampling.prototype.angleIncrementOnSuccess=null,FastPoissonDiskSampling.prototype.triesIncrementOnSuccess=null,FastPoissonDiskSampling.prototype.maxTries=null,FastPoissonDiskSampling.prototype.rng=null,FastPoissonDiskSampling.prototype.processList=null,FastPoissonDiskSampling.prototype.samplePoints=null,FastPoissonDiskSampling.prototype.gridShape=null,FastPoissonDiskSampling.prototype.grid=null,FastPoissonDiskSampling.prototype.addRandomPoint=function(){return this.directAddPoint([this.rng()*this.width,this.rng()*this.height,this.rng()*Math.PI*2,0])},FastPoissonDiskSampling.prototype.addPoint=function(s){return 2===s.length&&s[0]>=0&&s[0]<this.width&&s[1]>=0&&s[1]<this.height?this.directAddPoint([s[0],s[1],this.rng()*Math.PI*2,0]):null},FastPoissonDiskSampling.prototype.directAddPoint=function(s){var i=[s[0],s[1]];this.processList.push(s),this.samplePoints.push(i);var t=(s[0]/this.cellSize|0)*this.grid.strideX+(s[1]/this.cellSize|0);return this.grid.data[t]=this.samplePoints.length,i},FastPoissonDiskSampling.prototype.inNeighbourhood=function(s){var i,t,n,o,e,h=this.grid.strideX,r=this.gridShape[0],a=this.gridShape[1],l=s[0]/this.cellSize|0,p=s[1]/this.cellSize|0;for(i=0;i<neighbourhoodLength;i++)if(n=l+neighbourhood[i][0],o=p+neighbourhood[i][1],-1!==(t=n<0||o<0||n>=r||o>=a?-1:n*h+o)&&0!==this.grid.data[t]&&(e=this.samplePoints[this.grid.data[t]-1],Math.pow(s[0]-e[0],2)+Math.pow(s[1]-e[1],2)<this.squaredRadius))return!0;return!1},FastPoissonDiskSampling.prototype.next=function(){for(var s,i,t,n;this.processList.length>0;){var o=this.processList.length*this.rng()|0;for(t=(i=this.processList[o])[2],0===(s=i[3])&&(t+=(this.rng()-.5)*piDiv3*4);s<this.maxTries;s++){if((n=[i[0]+Math.cos(t)*this.radiusPlusEpsilon,i[1]+Math.sin(t)*this.radiusPlusEpsilon,t,0])[0]>=0&&n[0]<this.width&&n[1]>=0&&n[1]<this.height&&!this.inNeighbourhood(n))return i[2]=t+this.angleIncrementOnSuccess+this.rng()*this.angleIncrement,i[3]=s+this.triesIncrementOnSuccess,this.directAddPoint(n);t+=this.angleIncrement}if(s>=this.maxTries){const s=this.processList.pop();o<this.processList.length&&(this.processList[o]=s)}}return null},FastPoissonDiskSampling.prototype.fill=function(){for(0===this.samplePoints.length&&this.addRandomPoint();this.next(););return this.samplePoints},FastPoissonDiskSampling.prototype.getAllPoints=function(){return this.samplePoints},FastPoissonDiskSampling.prototype.reset=function(){var s,i=this.grid.data;for(s=0;s<i.length;s++)i[s]=0;this.samplePoints=[],this.processList.length=0},module.exports=FastPoissonDiskSampling;
+//# sourceMappingURL=/sm/4858d9314406db8d74001e3b426abb9eecd2e9a9c6aca78b8f6de314d7a3d460.map
