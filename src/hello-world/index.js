@@ -1050,9 +1050,9 @@ const ss = n => n * n * n * (n * (n * 6 + -15) + 10);
 const s = m => {let n = m**0.75; return n * n * (3 - n * 2)}
 const calcOffsetV = (x,y,z) => {
     let offsetValue = 16;
-    let PV = calcPV(x,z)
-        , CV = calcCN(x,z);
-    return offsetValue+PV+CV;
+    let PV = calcPV(x,z);
+    let CV = calcCN(x,z);
+    return offsetValue+PV//+CV;
 }
 let CDcache = new Map()
     , GNcache = new Map();
@@ -1171,7 +1171,7 @@ const generateTerrain = (x,y,z) => {
             let PV = calcPV(rx,rz)
                 , CV = calcCN(rx,rz);
             for(let j=0;j<16;j++){
-                let offsetValue = 16 + PV + CV;
+                let offsetValue = 16 + PV //+ CV;
                 let ry=y+j;
                 let noise = simplexD.GetNoise(rx,ry,rz) - ((ry-offsetValue) / Math.max(0.5,12*EN));
                 let blockPlaced = 0;
