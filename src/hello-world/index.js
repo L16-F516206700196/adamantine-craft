@@ -962,19 +962,19 @@ const mshape = x => 1 - Math.abs(Math.abs(3*x)-2)
 
 let simplexD = new FastNoiseLite(seed) //D => default
 simplexD.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-simplexD.SetFrequency(1/64)
+simplexD.SetFrequency(3/64)
 simplexD.SetFractalOctaves(6);
 simplexD.SetFractalLacunarity(2);
 simplexD.SetFractalType(FastNoiseLite.FractalType.DomainWarpProgressive);
 let densityModifier = new FastNoiseLite(seed + 663209)
 densityModifier.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-densityModifier.SetFrequency(0.002)
+densityModifier.SetFrequency(0.006)
 densityModifier.SetFractalOctaves(3);
 densityModifier.SetFractalLacunarity(2);
 densityModifier.SetFractalType(FastNoiseLite.FractalType.Ridged);
 let continents = new FastNoiseLite(seed + 210011);
 continents.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S);
-continents.SetFrequency(0.002);
+continents.SetFrequency(0.006);
 continents.SetFractalOctaves(2);
 let caves = new FastNoiseLite(seed + 991867) //D => default
 caves.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
@@ -984,12 +984,12 @@ caves.SetFractalLacunarity(2)
 caves.SetFractalType(FastNoiseLite.FractalType.DomainWarpProgressive);
 let caveBlob = new FastNoiseLite(seed + 671537) //D => default
 caveBlob.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-caveBlob.SetFrequency(0.007)
+caveBlob.SetFrequency(0.03)
 caveBlob.SetFractalOctaves(7);
 caveBlob.SetFractalLacunarity(2);
 let erosion = new FastNoiseLite(seed + 134123) //D => default
 erosion.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-erosion.SetFrequency(0.003)
+erosion.SetFrequency(0.01)
 erosion.SetFractalOctaves(2);
 erosion.SetFractalLacunarity(2);
 erosion.SetFractalType(FastNoiseLite.FractalType.Ridged);
@@ -1001,12 +1001,12 @@ oreDensity.SetFractalLacunarity(2);
 const getOreDensity = (x,y,z) => oreDensity.GetNoise(x,y,z)**2;
 let oreCD = new FastNoiseLite(seed + 577513)
 oreCD.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S)
-oreCD.SetFrequency(0.003)
+oreCD.SetFrequency(0.006)
 oreCD.SetFractalOctaves(2);
 oreCD.SetFractalLacunarity(2);
 let We = new FastNoiseLite(seed + 301669);
 We.SetNoiseType(FastNoiseLite.NoiseType.Ridged);
-We.SetFrequency(0.0067);
+We.SetFrequency(0.02);
 We.SetFractalOctaves(2);
 //continentalness, erosion, and pv based on mc https://www.youtube.com/watch?v=ob3VwY4JyzE
 const contScales=[
